@@ -27,8 +27,8 @@ export const categorizedSkills: {
     category: "Engineering",
     icon: "gear",
     items: [
-      { id: "kafka", name: "Kafka", category: "Engineering", status: "using" },
-      { id: "spark", name: "Spark", category: "Engineering", status: "using" },
+      { id: "duckdb", name: "DuckDB", category: "Engineering", status: "using" },
+      { id: "parquet", name: "Parquet", category: "Engineering", status: "using" },
       { id: "etl-elt", name: "ETL/ELT", category: "Engineering", status: "using" },
       { id: "postgresql", name: "PostgreSQL", category: "Engineering", status: "using" },
       { id: "mysql", name: "MySQL", category: "Engineering", status: "using" },

@@ -233,92 +233,96 @@ RETURN
     githubUrl: "https://github.com/bonssss/hr-analytics-dashboard",
   },
   {
-    id: "real-time-clickstream-analytics",
-    slug: "real-time-clickstream-analytics",
-    title: "Real-Time Clickstream Analytics",
+    id: "shopcart-data-engineering-pipeline",
+    slug: "shopcart-data-engineering-pipeline",
+    title: "ShopCart: Medallion Data Pipeline",
     category: "Engineering",
     badge: {
       text: "Engineering",
       variant: "emerald",
     },
-    tools: ["Kafka", "Spark", "MySQL", "Zeppelin"],
+    tools: ["Python", "SQL", "DuckDB", "Parquet", "PostgreSQL", "Docker"],
     shortDescription:
-      "Built a real-time data pipeline to process clickstream events and generate insights for user behavior analysis.",
-    image: "/images/project_clickstream.png",
+      "A production-style Bronze-to-Gold pipeline for 3.47M NYC taxi records with incremental loads, quality gates and analytics-ready models.",
+    image: "/images/project_shopcart.svg",
     date: "2025",
     metrics: [
-      { label: "Event Throughput", value: "25,000 / sec" },
-      { label: "Streaming Latency", value: "< 120 ms" },
-      { label: "Daily Data Volume", value: "85 GB / day" },
-      { label: "Availability SLA", value: "99.95%" },
+      { label: "Source Records", value: "3.47M" },
+      { label: "Gold Models", value: "3" },
+      { label: "Quality Gates", value: "4" },
+      { label: "Lookback Window", value: "7 days" },
     ],
     overview:
-      "An end-to-end distributed real-time data engineering pipeline built to ingest, process, and analyze web clickstream events. The system leverages Apache Kafka for high-throughput event pub/sub, Apache Spark Streaming for real-time windowed aggregations, and MySQL for persisting aggregated analytics queried via Apache Zeppelin.",
+      "ShopCart is a hands-on data engineering project that implements a medallion architecture over NYC Yellow Taxi Trip Records. Raw monthly Parquet files land in Bronze, DuckDB SQL enriches them into a quality-flagged Silver layer, and three validated Gold models power reporting. The pipeline is incremental, schema-checked, cataloged, queryable, dockerized and loadable into PostgreSQL.",
     problemStatement:
-      "The product analytics team relied on batch daily jobs to compute user engagement metrics, causing a 24-hour delay in identifying broken checkout funnels and marketing campaign conversion dips.",
+      "Monthly taxi extracts contain millions of rows with inconsistent surcharge treatment, sign anomalies and duplicate deliveries. Ad-hoc batch SQL made reruns error-prone and prone to double-counting, while no automated quality gate, watermark or catalog existed to explain when and why a run failed.",
     methodology: [
-      "Configured multi-broker Apache Kafka cluster with topic partitioning to handle bursty web traffic up to 25k events/sec.",
-      "Developed PySpark Structured Streaming jobs with sliding tumbling windows to calculate real-time session duration and bounce rates.",
-      "Implemented idempotent writes into MySQL to prevent duplicate event ingestion during broker failovers.",
-      "Configured interactive Zeppelin dashboards for real-time visual inspection of live funnels and error rates.",
+      "Ingested raw monthly Parquet with ETag, size and SHA-256 change detection, exponential-backoff retries and a --dry-run preflight check.",
+      "Validated the source schema with a contract that allows safe numeric widening and records new columns as schema evolution before any output is written.",
+      "Transformed Bronze to Silver with DuckDB SQL, adding quality flags and isolating suspect rows in a quarantine layer instead of filtering them in place.",
+      "Implemented incremental ingestion with a JSON watermark ledger, a configurable 7-day late-arrival lookback and a duplicate-safe merge that preserves genuine duplicate multiplicity.",
+      "Enforced four critical defect-rate gates and advanced the watermark only after Gold models, row counts and quality checks all passed.",
+      "Added a metadata catalog, run history, alerts, a read-only SQL query layer, partitioned Parquet export, a self-contained HTML dashboard, a Postgres warehouse loader and Docker Compose deployment.",
     ],
     keyFindings: [
-      "Sub-second event processing reduced conversion drop detection from 24 hours to under 3 minutes.",
-      "Identified that 64% of cart drop-offs occurred during step 2 of payment verification on mobile Safari browsers.",
-      "Kafka consumer group parallelism maintained steady state with under 5% broker CPU utilization.",
+      "Negative totals are reversals and adjustments — several components are negated together, concentrated in Dispute, Cash and No-charge payment types.",
+      "Negative fares with nonnegative totals are sign anomalies concentrated in payment type 0; the underlying business cause is documented but still unresolved.",
+      "Reconciliation mismatches track inconsistent surcharge treatment in the source, so the flag remains diagnostic and source total_amount is never overwritten.",
+      "NULL congestion and Airport fees for payment type 0 are structural to the source, not per-row data loss.",
     ],
     businessImpact: [
-      "Enabled instant alerts for frontend application errors, preventing estimated thousands in lost checkout revenue.",
-      "Established the primary streaming architecture foundation for downstream personalization systems.",
+      "Made reruns safe: watermark-backed incremental loads and duplicate-safe merges let monthly backfills replay without double-counting rows.",
+      "Turned silent data problems into explicit failures with quarantine artifacts and defect-rate gates that stop the run on regressions.",
+      "Gave analysts self-service access through named SQL views, a zero-dependency HTML dashboard and an idempotent PostgreSQL warehouse load.",
     ],
     codeSnippet: {
       language: "python",
-      title: "PySpark Structured Streaming: Kafka Ingestion & Sliding Window Aggregation",
-      code: `from pyspark.sql import SparkSession
-from pyspark.sql.functions import from_json, col, window, count, expr
-from pyspark.sql.types import StructType, StringType, TimestampType
+      title: "Python: Watermark Filtering & Duplicate-Safe Silver Merge",
+      code: `from datetime import datetime, timedelta
+import duckdb
 
-spark = SparkSession.builder \\
-    .appName("ClickstreamStreamingAnalytics") \\
-    .config("spark.sql.shuffle.partitions", "4") \\
-    .getOrCreate()
+def watermark_for_run(watermark, lookback_days=7, full_refresh=False):
+    """Replay a lookback window so late-arriving records are not lost."""
+    if full_refresh or not watermark:
+        return "2025-01-01 00:00:00", False
+    last = datetime.fromisoformat(watermark)
+    effective = last - timedelta(days=lookback_days)
+    return effective.strftime("%Y-%m-%d %H:%M:%S"), True
 
-# Schema definition for clickstream events
-schema = StructType() \\
-    .add("user_id", StringType()) \\
-    .add("session_id", StringType()) \\
-    .add("event_type", StringType()) \\
-    .add("page_url", StringType()) \\
-    .add("timestamp", TimestampType())
+def merge_silver(con: duckdb.DuckDBPyConnection, existing, slice_path, destination):
+    """Insert only occurrences missing from Silver; keep real duplicates."""
+    if not existing.exists():
+        slice_path.replace(destination)
+        return con.execute("SELECT COUNT(*) FROM read_parquet(?)",
+                           [str(destination)]).fetchone()[0]
 
-# Read streaming events from Kafka
-raw_stream = spark.readStream \\
-    .format("kafka") \\
-    .option("kafka.bootstrap.servers", "localhost:9092") \\
-    .option("subscribe", "web_clickstream") \\
-    .load()
-
-# Parse JSON payload and apply 5-minute tumbling window
-parsed = raw_stream.selectExpr("CAST(value AS STRING) as json_payload") \\
-    .select(from_json(col("json_payload"), schema).alias("data")) \\
-    .select("data.*") \\
-    .withWatermark("timestamp", "10 minutes")
-
-# Windowed aggregation of active sessions and event rates
-windowed_counts = parsed.groupBy(
-    window(col("timestamp"), "5 minutes", "1 minute"),
-    col("event_type")
-).count()
-
-# Stream to MySQL or downstream sink
-query = windowed_counts.writeStream \\
-    .outputMode("update") \\
-    .format("console") \\
-    .start()
-
-query.awaitTermination()`,
+    before = con.execute("SELECT COUNT(*) FROM read_parquet(?)",
+                         [str(existing)]).fetchone()[0]
+    statement = f"""
+        COPY (
+            WITH old_counts AS (
+                SELECT hash(*) AS row_hash, COUNT(*) AS occurrences
+                FROM read_parquet(?) GROUP BY row_hash
+            ),
+            new_keyed AS (
+                SELECT s.*, hash(s.*) AS row_hash,
+                       ROW_NUMBER() OVER (PARTITION BY hash(s.*)) AS occurrence
+                FROM read_parquet(?) s
+            ),
+            to_add AS (
+                SELECT n.* EXCLUDE (row_hash, occurrence)
+                FROM new_keyed n LEFT JOIN old_counts o USING (row_hash)
+                WHERE n.occurrence > COALESCE(o.occurrences, 0)
+            )
+            SELECT * FROM read_parquet(?) UNION ALL BY NAME SELECT * FROM to_add
+        ) TO '{destination.as_posix()}' (FORMAT PARQUET)
+    """
+    con.execute(statement, [str(existing), str(slice_path), str(existing)])
+    after = con.execute("SELECT COUNT(*) FROM read_parquet(?)",
+                        [str(destination)]).fetchone()[0]
+    return after - before`,
     },
-    liveUrl: "https://github.com/bonssss/real-time-clickstream-analytics#architecture",
-    githubUrl: "https://github.com/bonssss/real-time-clickstream-analytics",
+    githubUrl: "https://github.com/bonssss/data-engineering-journey/tree/master/shopcart",
   },
+
 ];

@@ -111,28 +111,20 @@ export function ToolIcon({ name, className = "w-5 h-5" }: { name: string; classN
           />
         </svg>
       );
-    case "kafka":
-      return (
-        <svg className={className} viewBox="0 0 24 24" fill="currentColor">
-          <circle cx="12" cy="12" r="3" fill="#231F20" className="dark:fill-white" />
-          <circle cx="19" cy="8" r="2.2" fill="#231F20" className="dark:fill-white" />
-          <circle cx="19" cy="16" r="2.2" fill="#231F20" className="dark:fill-white" />
-          <circle cx="5" cy="8" r="2.2" fill="#231F20" className="dark:fill-white" />
-          <circle cx="5" cy="16" r="2.2" fill="#231F20" className="dark:fill-white" />
-          <line x1="12" y1="12" x2="19" y2="8" stroke="currentColor" strokeWidth="1.8" />
-          <line x1="12" y1="12" x2="19" y2="16" stroke="currentColor" strokeWidth="1.8" />
-          <line x1="12" y1="12" x2="5" y2="8" stroke="currentColor" strokeWidth="1.8" />
-          <line x1="12" y1="12" x2="5" y2="16" stroke="currentColor" strokeWidth="1.8" />
-        </svg>
-      );
-    case "spark":
-    case "apache spark":
+    case "duckdb":
       return (
         <svg className={className} viewBox="0 0 24 24" fill="none">
-          <path
-            d="M12 2l2.4 6.6L21 11l-5.6 3.8L17.5 21 12 17.2 6.5 21l2.1-6.2L3 11l6.6-2.4L12 2z"
-            fill="#E25A1C"
-          />
+          <path d="M3 12h18M5 12c0-4 3.1-7 7-7s7 3 7 7" stroke="#FACC2C" strokeWidth="2" strokeLinecap="round" />
+          <path d="M5 12c0 4 3.1 7 7 7s7-3 7-7" stroke="#FFC000" strokeWidth="2" strokeLinecap="round" />
+          <circle cx="9.5" cy="12" r="1.4" fill="#0f172a" />
+          <circle cx="14.5" cy="12" r="1.4" fill="#0f172a" />
+        </svg>
+      );
+    case "parquet":
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" strokeWidth="2" strokeLinejoin="round">
+          <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z" />
+          <path d="M3 7l9 5 9-5M12 12v10" />
         </svg>
       );
     case "mysql":
