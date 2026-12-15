@@ -25,7 +25,6 @@ export interface Project {
     title: string;
     code: string;
   };
-  liveUrl?: string;
   githubUrl?: string;
 }
 
