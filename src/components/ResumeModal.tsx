@@ -178,12 +178,12 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
               <div>
                 <div className="flex justify-between">
                   <h3 className="font-bold text-slate-900 dark:text-white">
-                    Real-Time Clickstream Analytics
+                    ShopCart: Medallion Data Pipeline
                   </h3>
-                  <span className="text-slate-400 text-xs">Kafka &bull; Spark &bull; MySQL</span>
+                  <span className="text-slate-400 text-xs">Python &bull; SQL &bull; DuckDB</span>
                 </div>
                 <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-                  Built an end-to-end streaming pipeline processing 25,000 events/sec with Apache Kafka and PySpark, reducing conversion drop detection from 24 hours to under 3 minutes.
+                  Built a Bronze-to-Gold pipeline for 3.47M NYC taxi records with incremental watermarks, data quality gates, quarantine, Gold models, a query layer and a Postgres warehouse loader.
                 </p>
               </div>
             </div>

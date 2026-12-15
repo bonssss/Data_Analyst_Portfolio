@@ -77,8 +77,8 @@ export function Hero() {
                   </h3>
                 </div>
                 <div className="space-y-0.5 text-xs text-slate-600 dark:text-slate-400 font-medium pl-0.5">
-                  <p>Apache Kafka &bull; Apache Spark</p>
-                  <p>ETL/ELT &bull; PostgreSQL &bull; Pipelines</p>
+                  <p>Python &bull; SQL &bull; DuckDB</p>
+                  <p>ETL/ELT &bull; Parquet &bull; Pipelines</p>
                 </div>
               </div>
             </div>

@@ -53,7 +53,7 @@ A clean, modern, editorial-style **Data Analytics & Data Engineering Portfolio**
 | **Sales Performance Analysis** | Power BI • SQL | Star schema modeling, DAX measures, margin driver diagnosis | Evaluated $125K revenue & 18.6% margin; automated 12 hrs/mo reporting |
 | **Exploratory Data Analysis Pipeline** | Python • Pandas • Matplotlib | Automated auditing, median imputation, IQR outlier handling | Cleaned 120,000+ records, identified 80/20 Pareto customer revenue split |
 | **HR Analytics & Attrition Dashboard** | Power BI • Excel | Attrition risk modeling, demographic & overtime analysis | Uncovered 30.5% turnover rate in mandatory overtime cohorts |
-| **Real-Time Clickstream Analytics** | Kafka • Spark • MySQL | Streaming ingestion, PySpark windowed aggregation, idempotent writes | Cut conversion drop detection from 24 hours to under 3 minutes at 25,000 events/sec |
+| **ShopCart: Medallion Data Pipeline** | Python • SQL • DuckDB • PostgreSQL | Bronze→Silver→Gold with watermarks, schema contracts, quality gates & quarantine | Handles 3.47M records with 3 Gold models, incremental backfills and a Dockerized warehouse load |
 
 ---
 

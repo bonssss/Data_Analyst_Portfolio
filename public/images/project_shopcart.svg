@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" width="800" height="460" role="img" aria-labelledby="title desc">
+  <title id="title">ShopCart medallion data pipeline</title>
+  <desc id="desc">Bronze raw Parquet to Silver quality layer to three Gold analytical models</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="55%" stop-color="#0f2036"/>
+      <stop offset="100%" stop-color="#0c4a6e"/>
+    </linearGradient>
+    <linearGradient id="bronze" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b45309"/>
+      <stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0d9488"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#38bdf8" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+
+  <rect width="800" height="460" fill="url(#bg)"/>
+  <rect width="800" height="460" fill="url(#grid)"/>
+
+  <text x="44" y="54" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="3">SHOPCART · DATA ENGINEERING</text>
+  <text x="44" y="96" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="32" font-weight="800">Medallion Data Pipeline</text>
+  <text x="44" y="124" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="15">NYC Yellow Taxi · 3,475,226 records · Python + SQL + DuckDB</text>
+
+  <line x1="44" y1="146" x2="756" y2="146" stroke="#1e293b" stroke-width="1"/>
+
+  <!-- Bronze -->
+  <rect x="44" y="180" width="206" height="150" rx="14" fill="#0f172a" stroke="#78350f" stroke-width="1.5"/>
+  <rect x="44" y="180" width="206" height="40" rx="14" fill="url(#bronze)"/>
+  <text x="62" y="206" fill="#fef3c7" font-family="system-ui, sans-serif" font-size="15" font-weight="800" letter-spacing="2">BRONZE</text>
+  <text x="62" y="248" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="15" font-weight="600">Raw Parquet</text>
+  <text x="62" y="274" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">one file per month</text>
+  <text x="62" y="300" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="13" font-weight="600">immutable source</text>
+
+  <!-- Silver -->
+  <rect x="297" y="180" width="206" height="150" rx="14" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>
+  <rect x="297" y="180" width="206" height="40" rx="14" fill="url(#silver)"/>
+  <text x="315" y="206" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="15" font-weight="800" letter-spacing="2">SILVER</text>
+  <text x="315" y="248" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="15" font-weight="600">Clean + quality flags</text>
+  <text x="315" y="274" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">schema contract</text>
+  <text x="315" y="300" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="13" font-weight="600">quarantine layer</text>
+
+  <!-- Gold -->
+  <rect x="550" y="180" width="206" height="150" rx="14" fill="#0f172a" stroke="#0d9488" stroke-width="1.5"/>
+  <rect x="550" y="180" width="206" height="40" rx="14" fill="url(#gold)"/>
+  <text x="568" y="206" fill="#ccfbf1" font-family="system-ui, sans-serif" font-size="15" font-weight="800" letter-spacing="2">GOLD</text>
+  <text x="568" y="248" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="15" font-weight="600">3 analytical models</text>
+  <text x="568" y="274" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">daily · payment · hourly</text>
+  <text x="568" y="300" fill="#5eead4" font-family="system-ui, sans-serif" font-size="13" font-weight="600">BI ready</text>
+
+  <line x1="252" y1="255" x2="291" y2="255" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="505" y1="255" x2="544" y2="255" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <text x="44" y="374" fill="#7dd3fc" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Incremental watermarks</text>
+  <text x="256" y="374" fill="#7dd3fc" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Quality gates</text>
+  <text x="414" y="374" fill="#7dd3fc" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Postgres warehouse</text>
+  <text x="612" y="374" fill="#7dd3fc" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Docker</text>
+
+  <line x1="44" y1="396" x2="756" y2="396" stroke="#1e293b" stroke-width="1"/>
+  <text x="44" y="428" fill="#64748b" font-family="system-ui, sans-serif" font-size="13">github.com/bonssss/data-engineering-journey</text>
+</svg>

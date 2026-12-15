@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import {
   FileText,
   Database,
-  Radio,
+  Layers,
 } from "lucide-react";
 import { ToolIcon } from "./ToolIcons";
 
@@ -22,10 +22,10 @@ export function HeroDashboard() {
       items: [
         { label: "Files", icon: <FileText className="w-3.5 h-3.5 text-sky-500" /> },
         { label: "Databases", icon: <Database className="w-3.5 h-3.5 text-indigo-500" /> },
-        { label: "Streams", icon: <Radio className="w-3.5 h-3.5 text-teal-500" /> },
+        { label: "Parquet", icon: <Layers className="w-3.5 h-3.5 text-teal-500" /> },
       ],
-      detail: "CSV, Parquet, REST APIs, & OLTP DBs",
-      metric: "Multi-Source Feed",
+      detail: "NYC TLC Parquet, Postgres & REST APIs",
+      metric: "3.47M Records",
     },
     {
       id: "ingestion",
@@ -34,11 +34,11 @@ export function HeroDashboard() {
       bgColor: "bg-emerald-50/70 dark:bg-emerald-950/40",
       borderColor: "border-emerald-200/80 dark:border-emerald-800/60",
       activeRing: "ring-2 ring-emerald-400/80 border-emerald-400 dark:border-emerald-500",
-      icon: <ToolIcon name="kafka" className="w-7 h-7 text-emerald-600 dark:text-emerald-400" />,
-      primaryText: "Kafka",
-      secondaryText: "Streaming Events",
-      detail: "High-throughput partitioned event broker",
-      metric: "25k events/sec",
+      icon: <ToolIcon name="parquet" className="w-7 h-7 text-emerald-600 dark:text-emerald-400" />,
+      primaryText: "Parquet",
+      secondaryText: "Bronze Layer",
+      detail: "Immutable monthly raw files with change detection",
+      metric: "3.47M rows",
     },
     {
       id: "processing",
@@ -49,12 +49,12 @@ export function HeroDashboard() {
       activeRing: "ring-2 ring-sky-400/80 border-sky-400 dark:border-sky-500",
       dualIcons: [
         <ToolIcon key="python" name="python" className="w-6 h-6" />,
-        <ToolIcon key="spark" name="spark" className="w-6 h-6" />,
+        <ToolIcon key="sql" name="sql" className="w-6 h-6" />,
       ],
-      primaryText: "Python • Spark",
-      subBullets: ["Transform", "Clean", "Enrich"],
-      detail: "PySpark structured streaming & windowed transforms",
-      metric: "< 120ms Latency",
+      primaryText: "Python • SQL",
+      subBullets: ["Transform", "Clean", "Validate"],
+      detail: "DuckDB SQL transforms with quality flags",
+      metric: "Bronze → Silver",
     },
     {
       id: "storage",
@@ -65,9 +65,9 @@ export function HeroDashboard() {
       activeRing: "ring-2 ring-indigo-400/80 border-indigo-400 dark:border-indigo-500",
       icon: <ToolIcon name="postgresql" className="w-7 h-7" />,
       primaryText: "PostgreSQL",
-      secondaryText: "Data Lake / Warehouse",
-      detail: "Star schema with dimension & fact tables",
-      metric: "99.98% Integrity",
+      secondaryText: "Gold Warehouse",
+      detail: "Cataloged models with idempotent COPY loads",
+      metric: "3 Gold Models",
     },
     {
       id: "insights",
@@ -79,8 +79,8 @@ export function HeroDashboard() {
       icon: <ToolIcon name="powerbi" className="w-7 h-7" />,
       primaryText: "Power BI",
       secondaryText: "Dashboards • Reports",
-      detail: "DAX KPIs, interactive drilldowns & executive summaries",
-      metric: "Daily Live Sync",
+      detail: "HTML dashboard, named SQL views & executive KPIs",
+      metric: "Daily Refresh",
     },
   ];
 
