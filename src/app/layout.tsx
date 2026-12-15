@@ -11,7 +11,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://bonsadesalegn.dev"),
+  metadataBase: new URL("https://bons-data-analyst.vercel.app"),
   title: "Bonsa Desalegn — Data Analyst & Data Engineer Portfolio",
   description:
     "Data Analytics & Data Engineering Portfolio of Bonsa Desalegn. Building resilient ETL pipelines, optimizing relational databases, and turning raw data into high-impact dashboards using Python, SQL, PostgreSQL, Power BI, and Excel.",
@@ -36,19 +36,11 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://bonsadesalegn.dev",
+    url: "https://bons-data-analyst.vercel.app",
     title: "Bonsa Desalegn — Data Analyst & Data Engineer Portfolio",
     description:
       "I design reliable data pipelines and turn raw data into clear business insights. Explore data engineering workflows, ETL pipelines, and Power BI dashboards.",
     siteName: "Bonsa Desalegn Portfolio",
-    images: [
-      {
-        url: "/images/hero_laptop.png",
-        width: 1200,
-        height: 630,
-        alt: "Bonsa Desalegn - Data Analytics & Engineering Portfolio",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",

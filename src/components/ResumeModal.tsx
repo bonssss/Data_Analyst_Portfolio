@@ -38,14 +38,14 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
               Curriculum Vitae Preview
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Bonsa Desalegn &bull; Data Analyst
+              Bonsa Desalegn &bull; Data Analyst &amp; Data Engineer
             </p>
           </div>
 
           <div className="flex items-center gap-2">
             <a
               href={profileData.cvUrl}
-              download="Bonsa_Desalegn_Data_Analyst_CV.pdf"
+              download="Bonsa_Desalegn_Data_Engineer_CV.pdf"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-sky-600 hover:bg-sky-500 transition-colors"
             >
               <Download className="w-3.5 h-3.5" />
@@ -71,8 +71,10 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
               DATA ANALYST &bull; DATA ENGINEERING &bull; SOFTWARE ENGINEERING GRADUATE
             </p>
             <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500 dark:text-slate-400 mt-2">
-              <span>📍 Addis Ababa, Ethiopia</span>
-              <span>✉️ bonsa.desalegn@gmail.com</span>
+              <span>📍 {profileData.location}</span>
+              <span>✉️ {profileData.socials.email.address}</span>
+              <span>☎️ {profileData.phoneDisplay}</span>
+              <span>✈️ {profileData.telegram}</span>
               <span>🔗 linkedin.com/in/bonsa-desalegn-90175b257/</span>
               <span>🐙 github.com/bonssss</span>
             </div>
@@ -176,12 +178,12 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
               <div>
                 <div className="flex justify-between">
                   <h3 className="font-bold text-slate-900 dark:text-white">
-                    Customer Behavior & RFM Segmentation
+                    Real-Time Clickstream Analytics
                   </h3>
-                  <span className="text-slate-400 text-xs">SQL &bull; Python</span>
+                  <span className="text-slate-400 text-xs">Kafka &bull; Spark &bull; MySQL</span>
                 </div>
                 <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-                  Calculated Recency, Frequency, and Monetary percentiles using SQL NTILE functions, clustering 43,000+ accounts into Champions, Loyal, and At-Risk segments.
+                  Built an end-to-end streaming pipeline processing 25,000 events/sec with Apache Kafka and PySpark, reducing conversion drop detection from 24 hours to under 3 minutes.
                 </p>
               </div>
             </div>
