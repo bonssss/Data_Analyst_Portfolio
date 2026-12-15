@@ -147,7 +147,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                   <span className="text-slate-400 text-xs">Power BI &bull; SQL</span>
                 </div>
                 <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-                  Extracted 50K+ PostgreSQL records, engineered Star Schema and DAX measures, identifying category margin drivers ($125K total revenue, 18.6% margin).
+                  Extracted PostgreSQL records, engineered a Star Schema and DAX measures, and identified category margin drivers.
                 </p>
               </div>
 
@@ -159,7 +159,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                   <span className="text-slate-400 text-xs">Python &bull; Pandas &bull; Matplotlib</span>
                 </div>
                 <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-                  Engineered automated feature extraction and missingness imputation routines, identifying key behavioral correlations and reducing data prep time by 60%.
+                  Engineered automated feature extraction and missingness imputation routines, surfacing key behavioral correlations and streamlining data prep.
                 </p>
               </div>
 
@@ -171,7 +171,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                   <span className="text-slate-400 text-xs">Power BI &bull; Excel</span>
                 </div>
                 <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-                  Analyzed workforce retention across 1,470 staff members; constructed dynamic KPI risk indicators revealing the correlation between overtime and early attrition.
+                  Analyzed workforce retention; constructed dynamic KPI risk indicators revealing the correlation between overtime and early attrition.
                 </p>
               </div>
 
