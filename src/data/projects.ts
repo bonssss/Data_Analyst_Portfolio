@@ -1,33 +1,4 @@
-export interface Project {
-  id: string;
-  slug: string;
-  title: string;
-  category: "Analytics" | "Engineering";
-  badge: {
-    text: string;
-    variant: "cyan" | "blue" | "purple" | "emerald";
-  };
-  tools: string[];
-  shortDescription: string;
-  image: string;
-  date: string;
-  metrics: {
-    label: string;
-    value: string;
-    trend?: string;
-  }[];
-  overview: string;
-  problemStatement: string;
-  methodology: string[];
-  keyFindings: string[];
-  businessImpact: string[];
-  codeSnippet?: {
-    language: string;
-    title: string;
-    code: string;
-  };
-  githubUrl?: string;
-}
+import type { Project } from "@/types";
 
 export const projectsData: Project[] = [
   {
@@ -45,29 +16,29 @@ export const projectsData: Project[] = [
     image: "/images/project_sales.png",
     date: "2025",
     metrics: [
-      { label: "Total Revenue", value: "$125,430", trend: "+12.5% MoM" },
-      { label: "Orders Analyzed", value: "2,842", trend: "+8.3% MoM" },
-      { label: "Profit Margin", value: "18.6%", trend: "+4.2% pts" },
-      { label: "Top Segment", value: "Electronics (29%)" },
+      { label: "Revenue Insight", value: "Trending Up" },
+      { label: "Dataset", value: "Order-Level" },
+      { label: "Margin Drivers", value: "Identified" },
+      { label: "Top Segment", value: "Electronics" },
     ],
     overview:
       "An end-to-end commercial performance evaluation conducted on a multi-category retail dataset. The project integrates raw transaction databases with an intuitive executive Power BI dashboard, enabling stakeholders to rapidly diagnose revenue bottlenecks and identify margin growth drivers across regions.",
     problemStatement:
       "The business experienced monthly revenue fluctuations with limited visibility into product-level margins and regional delivery overheads. Decision-makers lacked real-time visibility into which product categories yielded net profit versus mere gross sales volume.",
     methodology: [
-      "Extracted 50,000+ sales records from PostgreSQL using parameterized CTEs to consolidate orders, returns, and logistics fees.",
+      "Extracted order-level sales records from PostgreSQL using parameterized CTEs to consolidate orders, returns, and logistics fees.",
       "Engineered data modeling in Power BI using a Star Schema (fact_sales joined with dim_customers, dim_products, dim_dates).",
       "Created DAX measures for Year-over-Year (YoY) revenue growth, moving average sales velocity, and gross margin percentage.",
       "Designed an accessible visual layout prioritizing executive summary KPI cards, category breakdown donuts, and trendlines.",
     ],
     keyFindings: [
-      "Electronics dominated top-line revenue (29%), but Home & Living delivered the highest net margin per order (24.1%).",
-      "Q3 sales experienced a 14% drop attributable to stock-outs in regional fulfilment centers, not diminishing consumer demand.",
-      "Discount rates exceeding 15% failed to drive incremental margin volume, resulting in margin erosion in two major categories.",
+      "Electronics dominated top-line revenue, while Home & Living delivered the highest net margin per order.",
+      "The mid-year sales dip was attributable to stock-outs in regional fulfilment centers, not diminishing consumer demand.",
+      "Aggressive discounting failed to drive incremental margin volume, resulting in margin erosion in two major categories.",
     ],
     businessImpact: [
       "Provided leadership with actionable visibility, recommending recalibration of promotional discounting thresholds.",
-      "Reduced monthly reporting preparation from 12 hours of manual spreadsheets to automated daily dashboard refreshes.",
+      "Replaced manual spreadsheet reporting with automated daily dashboard refreshes.",
     ],
     codeSnippet: {
       language: "sql",
@@ -112,10 +83,10 @@ ORDER BY sales_month DESC, revenue_rank ASC;`,
     image: "/images/project_eda.png",
     date: "2025",
     metrics: [
-      { label: "Data Records Cleaned", value: "120,000+" },
-      { label: "Missing Values Treated", value: "8.4% of rows" },
-      { label: "Key Features Correlated", value: "24 Attributes" },
-      { label: "Anomalies Detected", value: "340 Outliers" },
+      { label: "Dataset", value: "Customer Records" },
+      { label: "Missingness", value: "Audited & Treated" },
+      { label: "Features", value: "Correlated" },
+      { label: "Outliers", value: "IQR-Flagged" },
     ],
     overview:
       "A systematic exploratory investigation into demographic, behavioral, and transactional data patterns. Employs robust data wrangling techniques in Python, hypothesis validation, and rich visual distributions to uncover non-obvious correlations before downstream modeling.",
@@ -128,12 +99,12 @@ ORDER BY sales_month DESC, revenue_rank ASC;`,
       "Applied Interquartile Range (IQR) filtering and log-transformations to normalize right-skewed revenue variables.",
     ],
     keyFindings: [
-      "Customer lifetime spend exhibited a severe Pareto distribution, with top 18% of accounts generating 72% of cumulative value.",
-      "Correlation matrix revealed a strong negative correlation (-0.68) between service response latency and 90-day retention.",
-      "Weekend transactions exhibited 2.4x higher basket size compared to weekday purchasing patterns.",
+      "Customer lifetime spend exhibited a pronounced Pareto distribution, where a small share of accounts generated most cumulative value.",
+      "Correlation analysis revealed a strong negative relationship between service response latency and short-term retention.",
+      "Weekend transactions showed noticeably larger baskets than weekday purchasing patterns.",
     ],
     businessImpact: [
-      "Built a reproducible Jupyter analysis pipeline that cut exploratory data prep time for future analysis sprints by 60%.",
+      "Built a reproducible Jupyter analysis pipeline that streamlined data prep for future analysis sprints.",
       "Documented clean feature transformation recipes adopted by subsequent analytical workflows.",
     ],
     codeSnippet: {
@@ -183,25 +154,25 @@ def clean_and_transform_features(df: pd.DataFrame) -> pd.DataFrame:
     image: "/images/project_hr.png",
     date: "2024",
     metrics: [
-      { label: "Workforce Sample", value: "1,470 Employees" },
-      { label: "Overall Attrition Rate", value: "16.1%", trend: "-2.3% YoY" },
-      { label: "Avg Employee Tenure", value: "7.0 Years" },
+      { label: "Dataset", value: "Employee Records" },
+      { label: "Attrition", value: "Measured" },
+      { label: "Tenure", value: "Analyzed" },
       { label: "High Risk Dept", value: "Sales & R&D" },
     ],
     overview:
       "An interactive human resources intelligence system designed to help leadership understand employee turnover drivers, demographic diversity, and compensation parity across organizational tiers.",
     problemStatement:
-      "HR executives struggled to identify why early-career team members were departing within the first 18 months, leading to high recruiting costs and depleted project continuity.",
+      "HR executives struggled to identify why early-career team members were departing early in their tenure, leading to high recruiting costs and depleted project continuity.",
     methodology: [
       "Consolidated raw demographic, performance review, and exit survey files from Excel into a standardized data model.",
       "Built dynamic cohort retention metrics tracking attrition rates across salary bands, overtime frequency, and distance from home.",
-      "Constructed custom visual cards with conditional formatting to spotlight departments exceeding the 15% attrition threshold.",
+      "Constructed custom visual cards with conditional formatting to spotlight departments exceeding the attrition threshold.",
       "Implemented role-based slicers enabling HR managers to drill down by department, job role, and education field.",
     ],
     keyFindings: [
-      "Employees working mandatory overtime exhibited a 30.5% attrition rate compared to only 10.0% for non-overtime staff.",
-      "Single employees with 1 to 3 years of experience had the highest flight risk, primarily driven by below-benchmark salary bands.",
-      "Departments with structured mentorship programs retained 88% of new hires through their second anniversary.",
+      "Employees working mandatory overtime exhibited markedly higher attrition than non-overtime staff.",
+      "Early-career employees had the highest flight risk, primarily driven by below-benchmark salary bands.",
+      "Departments with structured mentorship programs retained new hires substantially better through their second anniversary.",
     ],
     businessImpact: [
       "Empowered HR leadership with proactive risk indicators to intervene before high-performing specialists resign.",

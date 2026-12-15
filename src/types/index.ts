@@ -2,6 +2,7 @@ export interface Project {
   id: string;
   title: string;
   slug: string;
+  category: "Analytics" | "Engineering";
   badge: {
     text: string;
     variant: 'cyan' | 'blue' | 'purple' | 'amber' | 'emerald';
