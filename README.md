@@ -1,12 +1,14 @@
 # Bonsa Desalegn — Data Analytics & Engineering Portfolio
 
-[![Next.js](https://img.shields.io/badge/Next.js-16.4.3-black?style=flat-square&logo=next.js)](https://nextjs.org/)
+[![Next.js](https://img.shields.io/badge/Next.js-16.5.1-black?style=flat-square&logo=next.js)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19.3.0-blue?style=flat-square&logo=react)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4.0-38bdf8?style=flat-square&logo=tailwindcss)](https://tailwindcss.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-emerald?style=flat-square)](LICENSE)
 
 A clean, modern, editorial-style **Data Analytics & Data Engineering Portfolio** for **Bonsa Desalegn**. Built with a combination of data research journal aesthetics and a digital publication layout: crisp typography, warm white and obsidian dark palettes, custom interactive charts, and deep-dive case studies.
+
+🔗 **Live site**: [bons-data-analyst.vercel.app](https://bons-data-analyst.vercel.app/)
 
 ---
 
@@ -22,8 +24,8 @@ A clean, modern, editorial-style **Data Analytics & Data Engineering Portfolio**
   - Reproducible Code Snippets (SQL queries, Python transformation pipelines, and DAX measures) with one-click copy.
 - **Typographic Tools Matrix**: Clean interactive tool badges for Python, Pandas, NumPy, SQL, Power BI, Excel, Jupyter, PostgreSQL, Git, GitHub, and VS Code.
 - **Dark / Light Mode**: Seamless theme switching with system preference detection and `localStorage` persistence.
-- **Downloadable & Online CV**: Integrated PDF resume generator and in-browser curriculum vitae modal.
-- **Connect & Inquiry Form**: Interactive contact form with input validation and celebration confetti feedback.
+- **Downloadable & Online CV**: Downloadable PDF resume and in-browser curriculum vitae modal.
+- **Direct Contact Links**: One-click email, phone (`tel:`), and Telegram links — no form or backend required.
 
 ---
 
@@ -34,7 +36,7 @@ A clean, modern, editorial-style **Data Analytics & Data Engineering Portfolio**
 - **Language**: [TypeScript](https://www.typescriptlang.org/)
 - **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
 - **Icons**: [Lucide React](https://lucide.dev/) + Custom SVG brand vectors
-- **Micro-Interactions**: [ReactBits](https://reactbits.dev/) inspired components (`SpotlightCard`, `AnimatedCounter`, `ShinyText`) and [Canvas Confetti](https://www.npmjs.com/package/canvas-confetti)
+- **Micro-Interactions**: [ReactBits](https://reactbits.dev/) inspired `SpotlightCard` component for mouse-tracking glow effects
 
 ### Core Analytics & Data Engineering Stack
 - **Languages & Querying**: Python (Pandas, NumPy, Matplotlib, Seaborn), SQL (PostgreSQL, MySQL)
@@ -51,7 +53,7 @@ A clean, modern, editorial-style **Data Analytics & Data Engineering Portfolio**
 | **Sales Performance Analysis** | Power BI • SQL | Star schema modeling, DAX measures, margin driver diagnosis | Evaluated $125K revenue & 18.6% margin; automated 12 hrs/mo reporting |
 | **Exploratory Data Analysis Pipeline** | Python • Pandas • Matplotlib | Automated auditing, median imputation, IQR outlier handling | Cleaned 120,000+ records, identified 80/20 Pareto customer revenue split |
 | **HR Analytics & Attrition Dashboard** | Power BI • Excel | Attrition risk modeling, demographic & overtime analysis | Uncovered 30.5% turnover rate in mandatory overtime cohorts |
-| **Customer Behavior & RFM Segmentation** | SQL • Python | PostgreSQL NTILE window functions, behavioral clustering | Classified 43,800+ accounts into Champions, Loyalists, and At-Risk groups |
+| **Real-Time Clickstream Analytics** | Kafka • Spark • MySQL | Streaming ingestion, PySpark windowed aggregation, idempotent writes | Cut conversion drop detection from 24 hours to under 3 minutes at 25,000 events/sec |
 
 ---
 
@@ -61,16 +63,17 @@ A clean, modern, editorial-style **Data Analytics & Data Engineering Portfolio**
 data-analyst-porfolio/
 ├── public/
 │   ├── documents/
-│   │   └── Bonsa_Desalegn_CV.pdf       # Downloadable resume
+│   │   └── bonsa-desalegn-data-engineer-cv.pdf  # Downloadable resume
 │   └── images/                         # Project previews & hero assets
 ├── src/
 │   ├── app/
 │   │   ├── globals.css                 # Editorial styling, theme tokens, fonts
-│   │   ├── layout.tsx                  # SEO metadata, OpenGraph, theme script
+│   │   ├── layout.tsx                  # SEO metadata & theme script
+│   │   └── opengraph-image.tsx         # Generated 1200×630 social share card
 │   │   └── page.tsx                    # Main assembled portfolio page
 │   ├── components/
 │   │   ├── AboutModal.tsx              # Detailed background & education modal
-│   │   ├── ContactSection.tsx          # Contact details, wave SVG, message form
+│   │   ├── ContactSection.tsx          # Direct email, phone & Telegram links
 │   │   ├── DataEngineeringGraphic.tsx  # Pipeline, ETL, and lakehouse visual
 │   │   ├── FeaturedProjects.tsx        # 4 case studies grid with filter pills
 │   │   ├── Footer.tsx                  # Footer branding & floating back-to-top
@@ -85,9 +88,6 @@ data-analyst-porfolio/
 │   │   ├── ThemeToggle.tsx             # Sun/Moon light and dark switcher
 │   │   ├── ToolIcons.tsx               # Tech stack SVG branding icons
 │   │   └── reactbits/
-│   │       ├── AnimatedCounter.tsx     # Smooth KPI number counter
-│   │       ├── DecryptedText.tsx       # Scramble cipher text reveal
-│   │       ├── ShinyText.tsx           # Subtle shimmering gradient text
 │   │       └── SpotlightCard.tsx       # Mouse-tracking radial glow container
 │   ├── data/
 │   │   ├── profile.ts                  # Bonsa Desalegn's verified personal info
@@ -153,7 +153,9 @@ All portfolio content is organized cleanly in typed data files for easy updates:
 **Bonsa Desalegn** — *Data Analyst & Software Engineering Graduate*
 
 - 📍 **Location**: Addis Ababa, Ethiopia
-- ✉️ **Email**: [bonsa.desalegn@gmail.com](mailto:bonsa.desalegn@gmail.com)
+- ✉️ **Email**: [bons6710hos@gmail.com](mailto:bons6710hos@gmail.com)
+- ☎️ **Phone**: [+251 93 875 6685](tel:+251938756685)
+- ✈️ **Telegram**: [@bons2122](https://t.me/bons2122)
 - 💼 **LinkedIn**: [linkedin.com/in/bonsa-desalegn-90175b257](https://linkedin.com/in/bonsa-desalegn-90175b257/)
 - 🐙 **GitHub**: [github.com/bonssss](https://github.com/bonssss)
 

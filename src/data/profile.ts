@@ -14,7 +14,11 @@ export const profileData = {
   location: "Addis Ababa, Ethiopia",
   education: "BSc in Software Engineering",
   status: "Building Scalable Data Pipelines & BI Dashboards",
-  cvUrl: "/documents/Bonsa_Desalegn_CV.pdf",
+  phone: "+251938756685",
+  phoneDisplay: "+251 93 875 6685",
+  telegram: "@bons2122",
+  telegramUrl: "https://t.me/bons2122",
+  cvUrl: "/documents/bonsa-desalegn-data-engineer-cv.pdf",
   socials: {
     github: {
       url: "https://github.com/bonssss",
@@ -27,9 +31,9 @@ export const profileData = {
       handle: "bonsa-desalegn-90175b257",
     },
     email: {
-      url: "mailto:bonsa.desalegn@gmail.com",
+      url: "mailto:bons6710hos@gmail.com",
       label: "Email",
-      address: "bonsa.desalegn@gmail.com",
+      address: "bons6710hos@gmail.com",
     },
   },
   heroSkills: [
