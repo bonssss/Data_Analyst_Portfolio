@@ -97,7 +97,7 @@ FROM monthly_sales
 ORDER BY sales_month DESC, revenue_rank ASC;`,
     },
     liveUrl: "https://app.powerbi.com/view?r=eyJrIjoiZGVtby1zYWxlcy1hbmFseXRpY3MtcG9ydGZvbGlvIn0%3D",
-    githubUrl: "https://github.com/bonssss/sales-performance-analysis",
+    githubUrl: "https://github.com/bonssss/data-analytics-journey",
   },
   {
     id: "exploratory-data-analysis",
@@ -169,7 +169,7 @@ def clean_and_transform_features(df: pd.DataFrame) -> pd.DataFrame:
     return df_clean`,
     },
     liveUrl: "https://nbviewer.org/github/bonssss/eda-data-pipeline/blob/main/notebooks/exploratory_analysis.ipynb",
-    githubUrl: "https://github.com/bonssss/exploratory-data-analysis",
+    githubUrl: "https://github.com/bonssss/data-analytics-journey",
   },
   {
     id: "hr-analytics-dashboard",
@@ -230,7 +230,7 @@ RETURN
     DIVIDE(Attrition_With_OT - Attrition_Without_OT, Attrition_Without_OT, 0)`,
     },
     liveUrl: "https://app.powerbi.com/view?r=eyJrIjoiZGVtby1oci1hbmFseXRpY3MtcG9ydGZvbGlvIn0%3D",
-    githubUrl: "https://github.com/bonssss/hr-analytics-dashboard",
+    githubUrl: "https://github.com/bonssss/data-analytics-journey",
   },
   {
     id: "shopcart-data-engineering-pipeline",
