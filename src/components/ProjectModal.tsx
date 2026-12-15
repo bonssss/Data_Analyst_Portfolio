@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { Project } from "@/types";
-import { X, ExternalLink, Check, Copy, TrendingUp, Layers, Lightbulb, Code2 } from "lucide-react";
+import { X, Check, Copy, TrendingUp, Layers, Lightbulb, Code2 } from "lucide-react";
 import { GithubIcon } from "./SocialIcons";
 import Image from "next/image";
 
@@ -324,17 +324,6 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               </a>
             )}
 
-            {project.liveUrl && (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-white bg-sky-600 hover:bg-sky-500 transition-colors shadow-xs"
-              >
-                <span>Live Dashboard</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
-            )}
           </div>
 
           <button
